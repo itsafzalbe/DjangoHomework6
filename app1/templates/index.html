@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f4f4;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #007bff;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            margin-right: 20px;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        /* LAYOUT */
+        .layout {
+            display: flex;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 220px;
+            background: #fff;
+            border-right: 1px solid #ccc;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 10px;
+            color: #007bff;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 10px 0;
+            color: #333;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .sidebar a:hover {
+            color: #007bff;
+        }
+
+        .content {
+            padding: 20px;
+            width: 100%;
+        }
+
+        .container-section {
+            padding: 25px 0;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #007bff;
+        }
+
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            width: 30%;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .card h2 {
+            font-size: 1.2rem;
+            margin: 10px;
+            color: #007bff;
+        }
+
+        .card p {
+            margin: 10px;
+            color: #333;
+            font-size: 0.9rem;
+        }
+    </style>
+
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="{% url 'products' %}">Products</a>
+</nav>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h3>Actions</h3>
+        <a href="{% url 'add_product' %}">Add Product</a>
+    </aside>
+
+    <main class="content">
+
+        <div class="container-section">
+            <h2 class="section-title">Products</h2>
+            <div class="cards">
+                {% for p in products %}
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x150?text=Product" alt="Product image">
+                        <h2>{{ p.product_name }}</h2>
+                        <p><b>Price:</b> {{ p.unit_price }}$</p>
+                        <p><b>Supplier:</b> {{ p.supplier_id.company_name }}</p>
+                        <p><b>Category:</b> {{ p.category_id.category_name }}</p>
+                        <p><b>Stock:</b> {{ p.units_in_stock }}</p>
+                    </div>
+                {% empty %}
+                    <p>No products available.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="container-section">
+            <h2 class="section-title">Categories</h2>
+            <div class="cards">
+                {% for c in categories %}
+                    <div class="card">
+                        {% if c.picture %}
+                            <img src="{{ c.picture.url }}" alt="{{ c.category_name }}">
+                        {% else %}
+                            <img src="https://via.placeholder.com/300x150?text=No+Image" alt="">
+                        {% endif %}
+                        <h2>{{ c.category_name }}</h2>
+                        <p>{{ c.description|default:"No description." }}</p>
+                    </div>
+                {% empty %}
+                    <p>No categories available.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="container-section">
+            <h2 class="section-title">Suppliers</h2>
+            <div class="cards">
+                {% for s in suppliers %}
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x150?text=Supplier" alt="Supplier">
+                        <h2>{{ s.company_name }}</h2>
+                        <p><b>Contact:</b> {{ s.contact_name }}</p>
+                        <p><b>Country:</b> {{ s.country }}</p>
+                        <p><b>Phone:</b> {{ s.phone }}</p>
+                    </div>
+                {% empty %}
+                    <p>No suppliers available.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="container-section">
+            <h2 class="section-title">Customers</h2>
+            <div class="cards">
+                {% for cu in customers %}
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x150?text=Customer" alt="Customer">
+                        <h2>{{ cu.contact_name }}</h2>
+                        <p><b>Company:</b> {{ cu.company_name }}</p>
+                        <p><b>Country:</b> {{ cu.country }}</p>
+                        <p><b>Phone:</b> {{ cu.phone }}</p>
+                    </div>
+                {% empty %}
+                    <p>No customers available.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
